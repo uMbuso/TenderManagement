@@ -1,0 +1,2 @@
+using FluentValidation; using TenderManagementAPI.DTOs.Submission;
+namespace TenderManagementAPI.Validators { public class SubmissionCreateValidator : AbstractValidator<SubmissionCreateDto> { public SubmissionCreateValidator() { RuleFor(x => x.TenderDocumentId).GreaterThan(0); RuleFor(x => x.TenderTitle).NotEmpty().MaximumLength(200); RuleFor(x => x.CompanyName).NotEmpty().MaximumLength(200); RuleFor(x => x.ContactPerson).NotEmpty().MaximumLength(100); RuleFor(x => x.ContactEmail).NotEmpty().EmailAddress(); RuleFor(x => x.TenderValue).GreaterThan(0); } } }
