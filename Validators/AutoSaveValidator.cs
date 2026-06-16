@@ -1,0 +1,2 @@
+using FluentValidation; using TenderManagementAPI.DTOs.Submission;
+namespace TenderManagementAPI.Validators { public class AutoSaveValidator : AbstractValidator<AutoSaveDto> { public AutoSaveValidator() { RuleFor(x => x.TenderValue).GreaterThan(0).When(x => x.TenderValue.HasValue); RuleFor(x => x.ContactEmail).EmailAddress().When(x => !string.IsNullOrEmpty(x.ContactEmail)); RuleFor(x => x.TenderTitle).MaximumLength(200); RuleFor(x => x.CompanyName).MaximumLength(200); } } }
